@@ -1,47 +1,38 @@
-//
-// Created by Kevin Rodriguez on 9/8/25.
-//
-
 #ifndef MAZE_H
 #define MAZE_H
 
-#include<vector>
-#include<string>
-#include<iostream>
+#include <vector>
+#include <string>
+#include <iostream>
+#include <utility>
 
-
-struct Cell {
-    size_t r; // row
-    size_t c; // column
-};
+using Coord = std::pair<int,int>; // (row, col)
 
 class Maze {
 public:
-    //Default constructor
-    Maze() : grid(), start(), end() {
-    };
+    // Default constructor
+    Maze() : grid(), start{0,0}, end{0,0} {}
 
     void storeMaze(const std::string& filename);
     void printMaze();
-
     bool findEndpoints();
+    bool solveMaze();
+    void printSolvedMaze();
 
-    static bool solveMaze(); // Placeholder for future implementation
-
-    // Getter functions for start and end points (for testing purposes)
-    Cell getStart() const { return start; }
-    Cell getEnd()   const { return end;   }; // Helper function for findEndpoints
+    Coord getStart(){return start;};
+    Coord getEnd() {return end;}
 
 private:
-    //2D vector to store the maze
+    // 2D vector to store the maze
     std::vector<std::vector<int>> grid;
 
+    // start and end points of the maze
+    Coord start;
+    Coord end;
 
-    //  start and end points of the maze
-    Cell start;
-    Cell end;
-
-
-
+    void tryPush(int r, int c, const Coord& from, int H, int W, std::vector<std::vector<bool>>& visited,
+             std::vector<std::vector<Coord>>& parent,
+             std::vector<Coord>& stack);
 };
-#endif //MAZE_H
+
+#endif // MAZE_H
