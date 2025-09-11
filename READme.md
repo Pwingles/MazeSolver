@@ -29,6 +29,8 @@ Was also used to learn how to take a file from Build & Run to amke my file non-i
       No solution is possible
       ```
 
+## There is a DEVLOG.md to be able to breakdown the program
+
 ## How to Build & Run (Blue)
 ```bash
 g++ -std=c++20 *.cpp
